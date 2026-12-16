@@ -1,0 +1,69 @@
+Name: ATMSimulation
+Role: Simulate an ATM with 3 options (Withdraw, Deposit and Exit)
+Input: pin, choice, amount // amount type depends on choice
+Output: balance, messages (menu, errors, confirmation, End) // errors : choice < 1 OR choice > 3, negative or null amount, withdrew amount > balance
+Declaration: PIN <-- "0101" : constant string
+             pin : string
+             choice, tries : integers // both start at 0
+             balance, amount : long integers // amount starts at 0
+             isAuthenticated : boolean // starts as false
+
+Start
+    balance <-- 5000 // simulated data
+
+    repeat
+        output("Enter your PIN :")
+        input(pin)
+        tries <-- tries + 1
+
+        if (pin = PIN) then
+            isAuthenticated <-- true
+        else if (tries < 3) then
+            output("Wrong PIN. You have ", 3 - tries, " tries left")
+        End if
+    until (isAuthenticated OR tries >= 3)
+
+    if (!isAuthenticated) then
+        output("Too many wrong tries. Card blocked.")
+        output("Session ended. Goodbye.")
+    else
+        output("Welcome, please select one of the following options :")
+
+        repeat
+            output("Your Current Balance is ", balance, "$ :")
+            output("1 : Withdraw")
+            output("2 : Deposit")    // Menu
+            output("3 : Exit")    
+            input(choice)
+
+            if (choice = 1) then // option 1
+                output("Choose the amount to withdraw")
+                input(amount)
+
+                if (amount > 0 AND amount <= balance) then
+                    balance <-- balance - amount
+                    output("Transaction Successful, Thank You.")
+                else 
+                    output("Error, choose another amount.")
+                End if
+
+            else if (choice = 2) then // option 2
+                output("Choose the amount to deposit")
+                input(amount)
+
+                if (amount > 0) then
+                    balance <-- balance + amount
+                    output("Transaction Successful, Thank You.")
+                else
+                    output("Error, choose another amount.")
+                End if
+
+            else if (choice < 1 OR choice > 3) then // option nonexistent
+                output("Error, select one of the 3 options.")
+            End if 
+
+        until (choice = 3)
+
+        output("Session ended. Goodbye.") // End
+    End if
+End
