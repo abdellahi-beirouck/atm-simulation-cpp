@@ -15,7 +15,7 @@ Initial testing revealed that entering a letter instead of a number would lock t
 *   **Solution:** Implemented `cin.fail()` checks immediately after every input. The program detects the error, resets the stream with `cin.clear()`, and clears the buffer using `cin.ignore(10000, '\n')` (discarding up to 10,000 characters). Finally, the variable is reset to `0` so the user can safely try again.
 
 ## Project Files
-*   `Algorithm.txt` - The pseudo-code blueprint designed to plan the logic before writing any C++.
+*   `algorithm.txt` - The pseudo-code blueprint designed to plan the logic before writing any C++.
 *   `main.cpp` - The C++ source code.
 
 ## Execution
@@ -29,4 +29,4 @@ Initial testing revealed that entering a letter instead of a number would lock t
 **Transparency & Methodology Note:** 
 I used an AI assistant as a discussion partner to debate the core logic of both the algorithm and the C++ implementation, diagnose the `cin` buffer issue, and help structure this README. I also used it to debate the PIN retry loop — why a `bool` flag is needed, why the PIN is stored as a `string` rather than an `int` — before writing it.
 
-I wrote the initial `Algorithm.txt` blueprint, designed the transaction rules, built the final C++ implementation, and performed all testing and verification. During testing, I also spotted and fixed a logic bug where selecting "Quit" would incorrectly trigger the error message before exiting.
+I wrote the initial `algorithm.txt` blueprint, designed the transaction rules, built the final C++ implementation, and performed all testing and verification. During testing, I also spotted and fixed a logic bug where selecting "Quit" would incorrectly trigger the error message before exiting.
