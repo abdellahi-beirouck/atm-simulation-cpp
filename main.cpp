@@ -31,7 +31,7 @@ int main() {
     cout << "\nWelcome, please select one of the following options :" << endl;
 
     do {
-        cout << "\nYour Current Balance :" << balance << "$" << endl;
+        cout << "\nYour Current Balance : " << balance << "$" << endl;
         cout << "\n1 : Withdraw" << endl;
         cout << "2 : Deposit" << endl;
         cout << "3 : Exit" << endl;
