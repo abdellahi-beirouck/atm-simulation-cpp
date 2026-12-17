@@ -25,7 +25,7 @@ Initial testing revealed that entering a letter instead of a number would lock t
    * Linux/macOS: `./atm`
    * Windows: `atm.exe`
 
-The actual PIN is 0101
+   The actual PIN is 0101
 
 ---
 **Transparency & Methodology Note:** 
