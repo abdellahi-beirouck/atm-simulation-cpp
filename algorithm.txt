@@ -2,7 +2,7 @@ Name: ATMSimulation
 Role: Simulate an ATM with 3 options (Withdraw, Deposit and Exit)
 Input: pin, choice, amount // amount type depends on choice
 Output: balance, messages (menu, errors, confirmation, End) // errors : choice < 1 OR choice > 3, negative or null amount, withdrew amount > balance
-Declaration: PIN <-- "0101" : constant string
+Declaration: PIN <-- "0101" : string
              pin : string
              choice, tries : integers // both start at 0
              balance, amount : long integers // amount starts at 0
